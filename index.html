@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sana Özel Notlar ❤️</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* Arka plan hatasını önlemek için yedek renk ve doğru dosya yolu */
+            background-color: #2d3436;
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('arkaplan.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.92);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            text-align: center;
+            max-width: 380px;
+            width: 90%;
+            backdrop-filter: blur(5px);
+        }
+        .polaroid {
+            width: 150px;
+            background: white;
+            padding: 10px 10px 25px 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transform: rotate(-3deg);
+            margin: 0 auto 15px auto;
+            border: 1px solid #eee;
+        }
+        .polaroid img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+        }
+        /* İstediğin o özel başlık */
+        h1 { 
+            color: #d63031; 
+            font-size: 18px; 
+            margin: 10px 0; 
+            line-height: 1.4;
+            font-weight: 600;
+        }
+        #message {
+            margin: 20px 0;
+            font-size: 17px;
+            color: #2d3436;
+            font-style: italic;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.5;
+        }
+        button {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(255, 71, 87, 0.3);
+        }
+        button:hover { background: #ff6b81; transform: scale(1.05); }
+        button:disabled { background: #b2bec3; transform: none; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+
+    <audio id="myAudio" loop>
+        <source src="muzik.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="card">
+        <div class="polaroid">
+            <img src="kart-foto.jpg" alt="Fotoğraf">
+        </div>
+        <h1>Varlığının dünyamı güzelleştirdiği her güne bir not.</h1>
+        <div id="message">Bugünkü sürprizin için butona dokun...</div>
+        <button id="mainBtn" onclick="getNote()">Notu Oku ❤️</button>
+    </div>
+
+    <script>
+        const notlar = [
+            "Gözlerinde kaybolmak, bulduğum en güzel yol.",
+            "Kalbim, adını en kolay ezberleyen yer.",
+            "Yanımdayken zaman acele etmeyi unutuyor.",
+            "Güzelliğin aynada değil, bakışlarında.",
+            "Seni düşünmek, ruhuma iyi gelen bir alışkanlık.",
+            "Sesin, içimdeki en sakin melodi.",
+            "Sen güldüğünde her şey olması gerektiği gibi.",
+            "Kalbimin en huzurlu köşesi sana ait.",
+            "Varlığın, en sade mutluluğum.",
+            "Seni sevmek, kendime verdiğim en güzel karar.",
+            "Gözlerin konuştuğunda, kelimelere gerek kalmıyor.",
+            "Sen, kalbimin en güzel cümlesisin.",
+            "Yanımda olmasan bile içimdesin.",
+            "Güzelliğin zamana meydan okuyor.",
+            "Seni hissetmek, dünyayla aramı düzeltiyor.",
+            "Kalbim seni görünce susmayı öğreniyor.",
+            "Sen, rastgele bir günün en anlamlı detayı.",
+            "Gülüşün, karanlıkta yanan küçük bir ışık.",
+            "Sana bakınca, her şey daha mümkün geliyor.",
+            "Varlığın, içimdeki sessizliği güzelleştiriyor.",
+            "Seninle her an biraz daha değerli.",
+            "Kalbim seni seçti, aklıma sormadan.",
+            "Gözlerinde huzur var, dokunmadan hissedilen.",
+            "Sen, kalbimin en zarif hali.",
+            "Yanındayken kendim olmayı seviyorum.",
+            "Seni sevmek, içimde büyüyen bir his.",
+            "Güzelliğin, ruhundan taşıyor yüzüne.",
+            "İyi ki varsın, iyi ki benimlesin."
+        ];
+
+        function getNote() {
+            const audio = document.getElementById("myAudio");
+            audio.play().catch(e => console.log("Müzik etkileşimle başlar."));
+
+            const today = new Date().toLocaleDateString('tr-TR');
+            const lastClick = localStorage.getItem('lastClickDate');
+            const messageDiv = document.getElementById('message');
+            const btn = document.getElementById('mainBtn');
+
+            if (lastClick === today) {
+                messageDiv.innerText = "Bugünlük bu kadar sevgilim! Yarın yeni bir not seni bekliyor olacak. 😊";
+                btn.disabled = true;
+                btn.innerText = "Yarın Tekrar Gel";
+            } else {
+                // Notları her gün sırayla gösterir
+                const dayOfYear = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+                const noteIndex = dayOfYear % notlar.length;
+                
+                messageDiv.innerText = notlar[noteIndex];
+                localStorage.setItem('lastClickDate', today);
+                btn.innerText = "Yarın Görüşürüz";
+                btn.disabled = true;
+            }
+        }
+    </script>
+</body>
+</html>
